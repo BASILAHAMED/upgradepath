@@ -14,6 +14,23 @@ skills — drop-in instructions for Claude Code, Hermes Agent, Cursor, and any
 other agent that reads the Agent Skills format — that make dependency
 upgrades something you can actually hand off.
 
+## See it work
+
+This is real, unedited output — `npm outdated --json` piped through the
+skill's own `classify_updates.py`, run against the committed test fixture.
+No staged transcript, no invented numbers:
+
+![UpgradePath classifying real outdated npm packages into safe-to-batch vs. major-bump-review-first groups](assets/demo.gif)
+
+That classification step is the first move of the full workflow below.
+
+## What a full agent run looks like
+
+*Illustrative — this is the sequence `SKILL.md` instructs the agent to
+follow end to end, assembled from the real steps above plus the batching,
+testing, and migration-note stages documented in each skill. Run it on your
+own repo to see your own real output.*
+
 ```
 $ cd my-project && claude
 > Upgrade my npm dependencies and fix the vulnerable ones.
