@@ -2,7 +2,7 @@
 
 **Teach your AI coding agent to upgrade dependencies without breaking your build.**
 
-[![Validate skills](https://github.com/GenOS-Team/upgradepath/actions/workflows/validate.yml/badge.svg)](https://github.com/GenOS-Team/upgradepath/actions/workflows/validate.yml)
+[![Validate skills](https://github.com/BASILAHAMED/upgradepath/actions/workflows/validate.yml/badge.svg)](https://github.com/BASILAHAMED/upgradepath/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![SKILL.md](https://img.shields.io/badge/format-SKILL.md-blue)](https://github.com/anthropics/skills)
@@ -57,19 +57,19 @@ new content, not new architecture.
 **Claude Code / any Agent Skills–compatible client**
 
 ```bash
-npx skills add GenOS-Team/upgradepath -a claude-code --copy -y
+npx skills add BASILAHAMED/upgradepath -a claude-code --copy -y
 ```
 
 **Hermes Agent**
 
 ```bash
-npx skills add GenOS-Team/upgradepath -a hermes-agent --copy -y
+npx skills add BASILAHAMED/upgradepath -a hermes-agent --copy -y
 ```
 
 **Manual install (any agent that reads `SKILL.md` from a skills directory)**
 
 ```bash
-git clone https://github.com/GenOS-Team/upgradepath.git
+git clone https://github.com/BASILAHAMED/upgradepath.git
 cp -r upgradepath/skills/npm-upgrade  ~/.claude/skills/npm-upgrade
 cp -r upgradepath/skills/pip-upgrade  ~/.claude/skills/pip-upgrade
 ```
@@ -80,7 +80,7 @@ Each module ships a runnable fixture so you can see the classification logic
 work before you trust it on a real project:
 
 ```bash
-git clone https://github.com/GenOS-Team/upgradepath.git
+git clone https://github.com/BASILAHAMED/upgradepath.git
 cd upgradepath/skills/npm-upgrade/test-fixtures
 npm outdated --json | python3 ../scripts/classify_updates.py
 ```
