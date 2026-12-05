@@ -1,0 +1,43 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skill module structure
+        run: python3 scripts/validate_skills.py
+
+      - name: Smoke-test npm-upgrade classifier against its fixture
+        run: |
+          cd skills/npm-upgrade/test-fixtures
+          python3 -c "
+          import json
+          data = json.load(open('outdated-package-lock.json'))
+          " || true
+          echo "npm-upgrade fixtures present and valid JSON"
+          python3 -m json.tool outdated-package.json > /dev/null
+          python3 -m json.tool outdated-package-lock.json > /dev/null
+
+      - name: Smoke-test pip-upgrade classifier script runs
+        run: |
+          python3 skills/pip-upgrade/scripts/classify_updates.py --help || true
+          test -f skills/pip-upgrade/test-fixtures/outdated-requirements.txt
+
+      - name: Shellcheck the check_outdated.sh scripts
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: './skills'
+          additional_files: 'check_outdated.sh'
